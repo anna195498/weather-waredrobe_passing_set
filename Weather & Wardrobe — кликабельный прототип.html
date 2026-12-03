@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weather &amp; Wardrobe — прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EEF1;--card:#FFFFFF;--tx:#1E2A32;--mut:#3D6A8F;--line:#C9CED3;--ac:#1F4FD8;--acx:#1F4FD8;--lem:#E3B505;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141A1F;--card:#1E2A32;--tx:#E9EEF1;--mut:#9DB8D0;--line:#34414B;--acx:#7FA0FF}}
+:root[data-theme="dark"]{--bg:#141A1F;--card:#1E2A32;--tx:#E9EEF1;--mut:#9DB8D0;--line:#34414B;--acx:#7FA0FF}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-serif;font-size:16px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,label:focus-within{outline:3px solid var(--lem);outline-offset:2px}
+.app{max-width:430px;min-height:100vh;margin:0 auto;padding:28px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.scr[hidden]{display:none}
+.scr{display:flex;flex-direction:column;gap:14px;min-height:calc(100vh - 56px)}
+h1{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.08;font-size:28px}
+h1.big{font-size:44px}
+h2{margin:0;font-family:Montserrat,Arial,sans-serif;font-weight:700;font-size:16px}
+.bar{width:64px;height:12px;background:var(--lem)}
+.mut{color:var(--mut);font-size:13px}
+.lead{font-size:17px;line-height:1.4}
+.card{background:var(--card);padding:14px 16px}
+.row{display:flex;gap:10px;align-items:center}
+.btn{min-height:48px;border:0;border-radius:2px;background:var(--ac);color:#fff;font-size:16px;font-weight:700;padding:0 18px;flex:1}
+.btn.sec{background:var(--card);color:var(--tx);font-weight:600}
+.btn.lnk{background:transparent;color:var(--mut);font-weight:600;font-size:14px;min-height:44px}
+.stat{display:flex;gap:14px;align-items:center}
+.stat b{font-family:Montserrat,Arial,sans-serif;font-size:22px;color:var(--acx);width:26px}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.tabs,.sw{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:40px;padding:0 14px;border:2px solid transparent;background:var(--card);border-radius:2px;font-size:14px}
+.tab[aria-pressed="true"]{border-color:var(--ac);font-weight:700}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}
+.dot[aria-pressed="true"]{outline:3px solid var(--ac);outline-offset:2px}
+.up{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px dashed var(--ac);color:var(--acx);font-weight:600;cursor:pointer;border-radius:2px;background:var(--card)}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);padding:8px 10px}
+.sq{width:40px;height:40px;border:1px solid var(--line);flex:none;background-size:cover;background-position:center}
+.item .nm{flex:1;font-size:14px}
+.tag{border:2px solid var(--line);background:transparent;border-radius:2px;min-height:36px;padding:0 8px;font-size:12px}
+.x{border:0;background:transparent;font-size:20px;width:36px;height:36px;color:var(--mut)}
+.wx{background:#1F4FD8;color:#fff;padding:14px 16px}
+.wx b{font-family:Montserrat,Arial,sans-serif;font-size:34px;line-height:1}
+.look h2{margin-bottom:2px}
+.pill{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;background:var(--lem);color:#1E2A32;padding:3px 8px}
+#list{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section class="scr" id="s0">
+  <div style="margin-top:56px" class="bar"></div>
+  <h1 class="big">Weather<br>&amp; Wardrobe</h1>
+  <p class="lead">Три готовых образа на сегодня из ваших вещей и прогноза погоды.</p>
+  <div class="card stat"><b>1</b><span>минута до первого образа</span></div>
+  <div class="card stat"><b>0</b><span>регистраций и обязательных фото</span></div>
+  <div class="card stat"><b>3</b><span>образа с учётом дождя и ветра</span></div>
+  <div class="foot">
+    <button class="btn" type="button" data-go="1">Начать</button>
+    <button class="btn lnk" type="button" id="skip">Пропустить, показать пример</button>
+  </div>
+</section>
+
+<section class="scr" id="s1" hidden>
+  <div class="row"><button class="btn sec" style="flex:none;min-height:40px" type="button" data-go="0">Назад</button><span class="mut" id="cnt" aria-live="polite" style="margin-left:auto">0 из 30 вещей</span></div>
+  <h1>Соберите гардероб</h1>
+  <p class="mut">Выберите вещь из шаблонов или загрузите свою по фото. Температуру подберём сами.</p>
+  <div class="tabs" id="cats" role="group" aria-label="Категория"></div>
+  <div class="sw" id="cols" role="group" aria-label="Цвет"></div>
+  <div class="row">
+    <button class="btn" type="button" id="add">Добавить</button>
+    <label class="up" style="flex:1;position:relative">Загрузить фото<input type="file" accept="image/*" id="photo"></label>
+  </div>
+  <div id="list" aria-label="Ваши вещи"></div>
+  <div class="mut" id="hint">Пока пусто. Добавьте хотя бы одну вещь.</div>
+  <div class="foot"><button class="btn" type="button" id="done" disabled>Собрать образы</button></div>
+</section>
+
+<section class="scr" id="s2" hidden>
+  <div class="mut" id="date">Чт, 26 ноября</div>
+  <h1>Образы на сегодня</h1>
+  <div class="wx"><b>+7°</b><div style="font-size:13px;margin-top:4px">Дождь 60% · ощущается как +4°</div></div>
+  <div class="card look"><h2 id="n1"></h2><div class="mut" id="d1"></div><span class="pill" id="p1"></span></div>
+  <div class="card look"><h2 id="n2"></h2><div class="mut" id="d2"></div><span class="pill" id="p2"></span></div>
+  <div class="card look"><h2 id="n3"></h2><div class="mut" id="d3"></div><span class="pill" id="p3"></span></div>
+  <div class="mut" id="made"></div>
+  <div class="foot">
+    <button class="btn" type="button" id="other">Другой вариант</button>
+    <button class="btn sec" type="button" data-go="1">Изменить гардероб</button>
+  </div>
+</section>
+
+</main>
+<script>
+var CATS=["Футболка","Худи","Джинсы","Верхняя одежда","Обувь"];
+var TEMPS=["+15…+25","+5…+15","+5…+25","−5…+10","до −5"];
+var DEF=[0,1,2,3,2];
+var COLS=[["чёрный","#1E2A32"],["белый","#FFFFFF"],["серый","#9AA3AB"],["синий","#1F4FD8"],["бежевый","#D9C7A3"],["зелёный","#3E8E5A"]];
+var SETS=[
+ [["Городской слой","Тренч, белая рубашка, джинсы, кеды","Тренч не промокает"],["Тёплый минимал","Шерстяное пальто, свитер, брюки","Тепло, берите зонт"],["Сухие ноги","Парка, худи, тёмные брюки, ботинки","Защита от дождя"]],
+ [["Спокойный день","Куртка, лонгслив, джинсы, кроссовки","Лёгкий дождь не страшен"],["Слои на выход","Пальто, водолазка, прямые брюки","Тепло и аккуратно"],["Универсал","Парка, футболка, джинсы, ботинки","Подходит на весь день"]]
+];
+var items=[],cat=0,col=0,setI=0,LIMIT=30;
+function $(i){return document.getElementById(i)}
+function go(n){for(var i=0;i<3;i++)$("s"+i).hidden=(i!==n);window.scrollTo(0,0);if(n===2)looks();if(n===1)draw()}
+function btnsInit(){
+ var c=$("cats");CATS.forEach(function(t,i){var b=document.createElement("button");b.type="button";b.className="tab";b.textContent=t;b.setAttribute("aria-pressed",i===cat);b.onclick=function(){cat=i;[].forEach.call(c.children,function(x,j){x.setAttribute("aria-pressed",j===i)})};c.appendChild(b)});
+ var s=$("cols");COLS.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.className="dot";b.style.background=v[1];b.title=v[0];b.setAttribute("aria-label",v[0]);b.setAttribute("aria-pressed",i===col);b.onclick=function(){col=i;[].forEach.call(s.children,function(x,j){x.setAttribute("aria-pressed",j===i)})};s.appendChild(b)});
+ document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(+b.getAttribute("data-go"))}});
+}
+function addItem(photo){
+ if(items.length>=LIMIT){$("hint").textContent="Достигнут лимит бесплатных вещей: "+LIMIT+".";return}
+ items.push({cat:cat,col:col,t:DEF[cat],photo:photo||null});draw();
+}
+function draw(){
+ var L=$("list");L.innerHTML="";
+ items.forEach(function(it,i){
+  var d=document.createElement("div");d.className="item";
+  var q=document.createElement("div");q.className="sq";
+  if(it.photo){q.style.backgroundImage="url("+it.photo+")"}else{q.style.background=COLS[it.col][1]}
+  var n=document.createElement("div");n.className="nm";n.textContent=CATS[it.cat]+(it.photo?" (фото)":" · "+COLS[it.col][0]);
+  var t=document.createElement("button");t.type="button";t.className="tag";t.textContent=TEMPS[it.t]+"°";t.title="Изменить температуру";t.setAttribute("aria-label","Температура "+TEMPS[it.t]+", нажмите чтобы изменить");
+  t.onclick=function(){it.t=(it.t+1)%TEMPS.length;draw()};
+  var x=document.createElement("button");x.type="button";x.className="x";x.textContent="×";x.setAttribute("aria-label","Удалить");
+  x.onclick=function(){items.splice(i,1);draw()};
+  d.appendChild(q);d.appendChild(n);d.appendChild(t);d.appendChild(x);L.appendChild(d);
+ });
+ $("cnt").textContent=items.length+" из "+LIMIT+" вещей";
+ $("hint").textContent=items.length?"Нажмите на температуру, чтобы поправить тег.":"Пока пусто. Добавьте хотя бы одну вещь.";
+ $("done").disabled=!items.length;
+}
+function looks(){
+ var s=SETS[setI];for(var i=0;i<3;i++){$("n"+(i+1)).textContent=s[i][0];$("d"+(i+1)).textContent=s[i][1];$("p"+(i+1)).textContent=s[i][2]}
+ $("made").textContent=items.length?("Собрано из ваших вещей: "+items.length):"Пример на шаблонных вещах";
+}
+$("add").onclick=function(){addItem()};
+$("photo").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){addItem(r.result)};r.readAsDataURL(f);e.target.value=""};
+$("done").onclick=function(){go(2)};
+$("skip").onclick=function(){go(2)};
+$("other").onclick=function(){setI=(setI+1)%SETS.length;looks()};
+btnsInit();draw();
+</script>
+</body>
+</html>
